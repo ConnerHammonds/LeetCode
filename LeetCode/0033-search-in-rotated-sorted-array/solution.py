@@ -1,0 +1,28 @@
+class Solution:
+  def search(self, nums: list[int], target: int) -> int:
+    #searches for target in sorted array
+    l = 0
+    r = len(nums)-1
+
+    while l <= r:
+      m = l + (r-l) // 2
+
+      if nums[m] == target:
+        return m
+
+      if nums[m] < nums[r]:
+        #right is sorted
+        if target > nums[m] and target <= nums[r]:
+          l = m+1
+        else:
+          r = m-1
+
+      else:
+        #left is sorted
+        if target < nums[m] and target >= nums[l]:
+          r = m-1
+        else:
+          l = m+1
+    
+    return -1
+

@@ -7,14 +7,15 @@
 
 class Solution:
     def guessNumber(self, n: int) -> int:
-        l = 1
+      l = 1
+      r = n
 
-        while l <= n:
-            m = (l + n) // 2
-            if guess(m) == 0:
-                return m
-            elif guess(m) == -1:
-                n = m - 1
-            elif guess(m) == 1:
-                l = m + 1
-
+      while l <= r:
+        mid = l + (r-l) // 2
+        if guess(mid) == -1:
+          r = mid-1
+        elif guess(mid) == 1:
+          l = mid+1
+        else:
+          return mid
+      return -1
